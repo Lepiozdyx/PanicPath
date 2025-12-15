@@ -1,17 +1,16 @@
-//
-//  PanicPathApp.swift
-//  PanicPath
-//
-//  Created by Alex on 15.12.2025.
-//
-
 import SwiftUI
 
 @main
 struct PanicPathApp: App {
+    @UIApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
+    
     var body: some Scene {
         WindowGroup {
-            ContentView()
+            NavigationStack {
+                MenuView()
+            }
+            .preferredColorScheme(.dark)
+            .lockOrientation()
         }
     }
 }

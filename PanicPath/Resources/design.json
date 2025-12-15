@@ -1,0 +1,501 @@
+{
+  "meta": {
+    "name": "PanicPath UI Design Guide",
+    "platform": "iOS",
+    "minDeploymentTarget": "16.0",
+    "version": 1,
+    "intent": "Design tokens and component specs to reproduce the current game-like UI style shown in the reference screenshots."
+  },
+  "principles": {
+    "styleKeywords": [
+      "gameUI",
+      "highContrast",
+      "roundedRectangles",
+      "thickBorders",
+      "glowAndShadow",
+      "playfulArcade"
+    ],
+    "layoutPhilosophy": [
+      "Content sits on top of a dark, textured background image.",
+      "Most interactive elements are large, center-aligned, and spaced generously for touch.",
+      "Use consistent rounded rectangles, golden outline strokes, and subtle drop shadows for depth.",
+      "Typography is bold, uppercase-ish feel, with strong contrast against dark surfaces.",
+      "Prefer modal panels for secondary content (analysis, game over) with a dimmed backdrop."
+    ],
+    "accessibility": {
+      "dynamicType": "Support Dynamic Type; cap very large sizes where needed for buttons to avoid truncation; allow multiline titles for long strings.",
+      "contrast": "Maintain strong contrast: white text on dark surfaces; avoid using yellow text on light yellow backgrounds.",
+      "hitTargets": {
+        "minSize": { "width": 44, "height": 44 },
+        "preferredSize": { "width": 56, "height": 56 }
+      }
+    }
+  },
+  "gridAndSpacing": {
+    "baseUnit": 8,
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 40
+    },
+    "layout": {
+      "screenPaddingHorizontal": 24,
+      "screenPaddingVertical": 24,
+      "sectionSpacing": 20,
+      "stackSpacingDefault": 18,
+      "buttonStackSpacing": 18,
+      "cardInnerPadding": 16,
+      "modalOuterPadding": 24,
+      "modalInnerPadding": 18
+    }
+  },
+  "radii": {
+    "xs": 8,
+    "sm": 12,
+    "md": 18,
+    "lg": 24,
+    "xl": 28,
+    "menuButton": 18,
+    "panel": 24,
+    "tile": 22,
+    "iconButton": 14,
+    "pill": 16
+  },
+  "strokes": {
+    "goldOutline": {
+      "width": 2,
+      "colorToken": "gold.500"
+    },
+    "thinOutline": {
+      "width": 1,
+      "colorToken": "gold.400"
+    }
+  },
+  "shadows": {
+    "elevation1": {
+      "color": "#000000",
+      "opacity": 0.25,
+      "radius": 10,
+      "x": 0,
+      "y": 6
+    },
+    "elevation2": {
+      "color": "#000000",
+      "opacity": 0.35,
+      "radius": 16,
+      "x": 0,
+      "y": 10
+    },
+    "textShadow": {
+      "color": "#000000",
+      "opacity": 0.35,
+      "radius": 2,
+      "x": 0,
+      "y": 2
+    },
+    "glowGreen": {
+      "colorToken": "green.500",
+      "opacity": 0.35,
+      "radius": 10,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "colors": {
+    "background": {
+      "base": "#21263D",
+      "surface": "#3B3F5B",
+      "surfaceElevated": "#444863",
+      "overlayDim": { "hex": "#000000", "opacity": 0.55 }
+    },
+    "gold": {
+      "400": "#F1C453",
+      "500": "#F6C23E",
+      "600": "#D6A62F"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#D9DEFF",
+      "muted": "#B7BCD8",
+      "onBright": "#1B1E2F"
+    },
+    "green": {
+      "500": "#39C55B",
+      "600": "#2FA24B",
+      "pressedOverlay": { "hex": "#000000", "opacity": 0.10 }
+    },
+    "yellow": {
+      "500": "#FFC62C",
+      "600": "#E8AD18",
+      "pressedOverlay": { "hex": "#000000", "opacity": 0.10 }
+    },
+    "red": {
+      "500": "#D9342B",
+      "600": "#B52A23"
+    },
+    "blue": {
+      "500": "#6C79D9",
+      "600": "#5965C7"
+    },
+    "white": {
+      "500": "#FFFFFF",
+      "alpha85": { "hex": "#FFFFFF", "opacity": 0.85 }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "primary": "System Rounded",
+      "fallback": "SF Pro"
+    },
+    "weights": {
+      "heavy": "heavy",
+      "bold": "bold",
+      "semibold": "semibold",
+      "regular": "regular"
+    },
+    "styles": {
+      "screenTitle": {
+        "size": 34,
+        "weight": "heavy",
+        "tracking": 0.0,
+        "colorToken": "text.primary",
+        "shadowToken": "textShadow"
+      },
+      "panelTitle": {
+        "size": 22,
+        "weight": "heavy",
+        "tracking": 0.0,
+        "colorToken": "text.primary",
+        "shadowToken": "textShadow"
+      },
+      "menuButtonTitle": {
+        "size": 34,
+        "weight": "heavy",
+        "tracking": 0.0,
+        "colorToken": "text.primary",
+        "shadowToken": "textShadow",
+        "outline": {
+          "enabled": true,
+          "colorToken": "background.base",
+          "width": 2
+        }
+      },
+      "tileTitle": {
+        "size": 24,
+        "weight": "heavy",
+        "tracking": 0.0,
+        "colorToken": "text.primary",
+        "shadowToken": "textShadow",
+        "outline": {
+          "enabled": true,
+          "colorToken": "background.base",
+          "width": 1.5
+        }
+      },
+      "caption": {
+        "size": 13,
+        "weight": "semibold",
+        "tracking": 0.0,
+        "colorToken": "text.secondary"
+      },
+      "smallLabel": {
+        "size": 12,
+        "weight": "bold",
+        "tracking": 0.0,
+        "colorToken": "text.secondary"
+      },
+      "statValue": {
+        "size": 18,
+        "weight": "heavy",
+        "tracking": 0.0,
+        "colorToken": "text.primary"
+      }
+    }
+  },
+  "backgrounds": {
+    "mainBackground": {
+      "type": "image",
+      "assetName": "bg_main",
+      "fallback": {
+        "type": "linearGradient",
+        "colors": ["#1E2337", "#2A2F4F"],
+        "startPoint": "top",
+        "endPoint": "bottom"
+      },
+      "contentMode": "fill"
+    }
+  },
+  "components": {
+    "navigation": {
+      "backButton": {
+        "size": { "width": 56, "height": 56 },
+        "cornerRadiusToken": "iconButton",
+        "fillColorToken": "green.500",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "icon": {
+          "systemName": "arrow.left",
+          "colorToken": "text.primary",
+          "size": 22,
+          "weight": "bold"
+        },
+        "placement": {
+          "alignment": "topLeading",
+          "padding": { "top": 18, "leading": 18 }
+        }
+      },
+      "resetButton": {
+        "size": { "width": 56, "height": 56 },
+        "cornerRadiusToken": "iconButton",
+        "fillColorToken": "green.500",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "icon": {
+          "systemName": "arrow.counterclockwise",
+          "colorToken": "text.primary",
+          "size": 22,
+          "weight": "bold"
+        }
+      }
+    },
+    "buttons": {
+      "primary": {
+        "height": 86,
+        "cornerRadiusToken": "menuButton",
+        "fillColorToken": "green.500",
+        "stroke": null,
+        "shadowToken": "elevation2",
+        "contentPaddingHorizontal": 20,
+        "titleStyleToken": "menuButtonTitle",
+        "pressed": { "overlayColorToken": "green.pressedOverlay" }
+      },
+      "secondary": {
+        "height": 82,
+        "cornerRadiusToken": "menuButton",
+        "fillColorToken": "yellow.500",
+        "stroke": null,
+        "shadowToken": "elevation1",
+        "contentPaddingHorizontal": 20,
+        "titleStyleToken": "menuButtonTitle",
+        "pressed": { "overlayColorToken": "yellow.pressedOverlay" }
+      },
+      "ctaCompact": {
+        "height": 54,
+        "cornerRadiusToken": "pill",
+        "fillColorToken": "green.500",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "titleStyle": {
+          "size": 20,
+          "weight": "heavy",
+          "colorToken": "text.primary",
+          "shadowToken": "textShadow",
+          "outline": { "enabled": true, "colorToken": "background.base", "width": 2 }
+        }
+      }
+    },
+    "tabs": {
+      "floatingTitleTab": {
+        "height": 56,
+        "minWidth": 170,
+        "cornerRadiusToken": "pill",
+        "fillColorToken": "background.surface",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "titleStyleToken": "panelTitle",
+        "offsetY": -22
+      }
+    },
+    "panels": {
+      "panelContainer": {
+        "cornerRadiusToken": "panel",
+        "fillColorToken": "background.surface",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation2",
+        "outerPadding": 22,
+        "innerPadding": 18
+      },
+      "modal": {
+        "dimOverlayToken": "background.overlayDim",
+        "containerToken": "panelContainer",
+        "maxWidth": 340,
+        "layout": {
+          "titleTabToken": "floatingTitleTab",
+          "contentSpacing": 16
+        }
+      }
+    },
+    "cards": {
+      "achievementRow": {
+        "height": 74,
+        "cornerRadiusToken": "lg",
+        "fillColorToken": "background.surface",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "contentPadding": { "horizontal": 14, "vertical": 10 },
+        "leadingIcon": {
+          "type": "imageAsset",
+          "size": 52,
+          "cornerRadius": 26
+        },
+        "title": {
+          "size": 18,
+          "weight": "heavy",
+          "colorToken": "text.primary"
+        },
+        "subtitle": {
+          "size": 12,
+          "weight": "bold",
+          "colorToken": "text.secondary",
+          "lineLimit": 2
+        },
+        "trailingStatus": {
+          "type": "circleBadge",
+          "size": 52,
+          "fillColorToken": "green.500",
+          "icon": {
+            "systemName": "checkmark",
+            "size": 22,
+            "weight": "heavy",
+            "colorToken": "background.base"
+          }
+        }
+      }
+    },
+    "game": {
+      "matrixTile": {
+        "size": { "width": 170, "height": 170 },
+        "cornerRadiusToken": "tile",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation2",
+        "titleStyleToken": "tileTitle",
+        "subtitleStyle": {
+          "size": 12,
+          "weight": "bold",
+          "colorToken": "white.alpha85",
+          "shadowToken": "textShadow"
+        },
+        "variants": {
+          "doNow": { "fillColorToken": "red.500" },
+          "plan": { "fillColorToken": "green.500" },
+          "delegate": { "fillColorToken": "yellow.500" },
+          "delete": { "fillColorToken": "blue.500" }
+        }
+      },
+      "timerBanner": {
+        "height": 44,
+        "cornerRadiusToken": "pill",
+        "fillColorToken": "background.surface",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "textStyle": {
+          "size": 16,
+          "weight": "heavy",
+          "colorToken": "text.primary"
+        },
+        "contentPaddingHorizontal": 16
+      },
+      "timeChip": {
+        "height": 44,
+        "cornerRadiusToken": "pill",
+        "fillColorToken": "background.surface",
+        "strokeToken": "goldOutline",
+        "shadowToken": "elevation1",
+        "textStyle": {
+          "size": 18,
+          "weight": "heavy",
+          "colorToken": "text.primary"
+        }
+      },
+      "taskCard": {
+        "size": { "width": 140, "height": 86 },
+        "cornerRadiusToken": "lg",
+        "fillColorToken": "white.500",
+        "shadowToken": "elevation1",
+        "timeTag": {
+          "height": 22,
+          "cornerRadius": 8,
+          "fillColorToken": "green.500",
+          "textStyle": { "size": 14, "weight": "heavy", "colorToken": "text.primary" },
+          "placement": { "alignment": "topLeading", "inset": { "x": 10, "y": 8 } }
+        },
+        "titleStyle": {
+          "size": 16,
+          "weight": "heavy",
+          "colorToken": "background.base",
+          "alignment": "center",
+          "lineLimit": 3
+        }
+      }
+    },
+    "scrolling": {
+      "analysisModalScroll": {
+        "showsIndicators": true,
+        "indicatorStyle": {
+          "thumbColorToken": "green.500",
+          "trackColorToken": "background.surface"
+        }
+      }
+    }
+  },
+  "screenPatterns": {
+    "mainMenu": {
+      "topEmblem": {
+        "size": 170,
+        "cornerRadiusToken": "xl",
+        "fillColorToken": "green.500",
+        "shadowToken": "elevation1",
+        "placement": { "alignment": "top", "paddingTop": 90 }
+      },
+      "menuButtons": {
+        "primaryToken": "components.buttons.primary",
+        "secondaryToken": "components.buttons.secondary",
+        "stackSpacingToken": "gridAndSpacing.layout.buttonStackSpacing",
+        "horizontalPaddingToken": "gridAndSpacing.layout.screenPaddingHorizontal"
+      }
+    },
+    "listScreens": {
+      "header": {
+        "titleTabToken": "components.tabs.floatingTitleTab",
+        "backButtonToken": "components.navigation.backButton"
+      },
+      "contentContainer": {
+        "panelToken": "components.panels.panelContainer",
+        "horizontalPadding": 18
+      }
+    },
+    "gameOverModal": {
+      "modalToken": "components.panels.modal",
+      "primaryAction": "components.buttons.ctaCompact",
+      "secondaryActions": "components.buttons.ctaCompact"
+    }
+  },
+  "swiftuiImplementationHints": {
+    "preferredPrimitives": [
+      "ZStack for background + content",
+      "RoundedRectangle for surfaces and buttons",
+      "overlay(stroke:) for gold outlines",
+      "shadow for elevation",
+      "safeAreaInset for bottom task carousel",
+      "matchedGeometryEffect optionally for transitions (not required)"
+    ],
+    "textOutline": {
+      "approach": "Use a duplicated Text overlay with a stroke-like effect via .shadow or a custom ViewModifier; prefer subtle outline width (1.5–2) in dark color.",
+      "fallback": "If no outline is used, keep textShadow to preserve legibility on bright fills."
+    },
+    "assets": {
+      "achievementIcons": [
+        "img/achi1",
+        "img/achi2",
+        "img/achi3",
+        "img/achi4",
+        "img/achi5"
+      ],
+      "missingAssetsPolicy": "If a referenced background asset is missing, fall back to the gradient specified in backgrounds.mainBackground.fallback."
+    }
+  }
+}
+
