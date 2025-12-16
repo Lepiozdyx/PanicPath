@@ -37,7 +37,7 @@ enum AppRadius {
     static let md: CGFloat = 18
     static let lg: CGFloat = 24
     static let xl: CGFloat = 28
-    static let menuButton: CGFloat = 18
+    static let menuButton: CGFloat = 10
     static let panel: CGFloat = 24
     static let tile: CGFloat = 22
     static let iconButton: CGFloat = 14
@@ -119,7 +119,7 @@ extension View {
 struct ScreenTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 34, weight: .heavy, design: .rounded))
+            .font(.system(size: 34, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
             .textShadow()
     }
@@ -128,7 +128,7 @@ struct ScreenTitleStyle: ViewModifier {
 struct PanelTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 22, weight: .heavy, design: .rounded))
+            .font(.system(size: 22, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
             .textShadow()
     }
@@ -137,9 +137,9 @@ struct PanelTitleStyle: ViewModifier {
 struct MenuButtonTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 34, weight: .heavy, design: .rounded))
+            .font(.system(size: 34, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
-            .outlinedText(color: AppColor.backgroundBase, width: 2)
+            .outlinedText(color: AppColor.backgroundBase, width: 1)
             .textShadow()
     }
 }
@@ -147,7 +147,7 @@ struct MenuButtonTitleStyle: ViewModifier {
 struct TileTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 24, weight: .heavy, design: .rounded))
+            .font(.system(size: 24, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
             .outlinedText(color: AppColor.backgroundBase, width: 1.5)
             .textShadow()

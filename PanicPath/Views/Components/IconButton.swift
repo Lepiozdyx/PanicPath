@@ -18,9 +18,12 @@ struct IconButton: View {
                         .stroke(AppColor.gold500, lineWidth: 2)
                 )
         }
-        .buttonStyle(PlainButtonStyle())
+        .buttonStyle(.plain)
         .elevation1()
         .accessibilityLabel(accessibilityLabel ?? "")
     }
 }
 
+#Preview {
+    IconButton(systemName: "Button", action: {}, accessibilityLabel: "")
+}

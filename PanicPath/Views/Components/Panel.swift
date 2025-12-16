@@ -19,4 +19,10 @@ struct Panel<Content: View>: View {
             .elevation2()
     }
 }
-
+#Preview {
+    Panel {
+        CTAButton(title: "Play", action: {})
+            .padding()
+    }
+    .padding()
+}

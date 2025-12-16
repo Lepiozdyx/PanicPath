@@ -25,3 +25,6 @@ struct TimeChip: View {
     }
 }
 
+#Preview {
+    TimeChip(label: "Time", value: "123")
+}

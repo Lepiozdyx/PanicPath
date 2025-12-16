@@ -10,66 +10,69 @@ struct MenuView: View {
                 
                 RoundedRectangle(cornerRadius: AppRadius.xl)
                     .fill(AppColor.green500)
-                    .frame(width: 170, height: 170)
+                    .frame(width: 150, height: 150)
                     .elevation1()
                 
                 Spacer()
                 
                 VStack(spacing: AppSpacing.buttonStackSpacing) {
                     NavigationLink(value: NavigationDestination.play) {
-                        Text("PLAY")
+                        Text("Play")
                             .menuButtonTitleStyle()
                             .frame(maxWidth: .infinity)
-                            .frame(height: 86)
+                            .frame(height: 90)
                             .background(AppColor.green500)
                             .cornerRadius(AppRadius.menuButton)
                     }
-                    .buttonStyle(PlainButtonStyle())
+                    .buttonStyle(.plain)
                     .elevation2()
                     
-                    NavigationLink(value: NavigationDestination.achievements) {
-                        Text("ACHIEVEMENTS")
-                            .menuButtonTitleStyle()
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 82)
-                            .background(AppColor.yellow500)
-                            .cornerRadius(AppRadius.menuButton)
+                    VStack(spacing: AppSpacing.buttonStackSpacing) {
+                        NavigationLink(value: NavigationDestination.achievements) {
+                            Text("Achievements")
+                                .menuButtonTitleStyle()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 80)
+                                .background(AppColor.yellow500)
+                                .cornerRadius(AppRadius.menuButton)
+                        }
+                        .buttonStyle(.plain)
+                        .elevation1()
+                        
+                        NavigationLink(value: NavigationDestination.dailyQuest) {
+                            Text("Daily Quest")
+                                .menuButtonTitleStyle()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 80)
+                                .background(AppColor.yellow500)
+                                .cornerRadius(AppRadius.menuButton)
+                        }
+                        .buttonStyle(.plain)
+                        .elevation1()
+                        
+                        NavigationLink(value: NavigationDestination.settings) {
+                            Text("Settings")
+                                .menuButtonTitleStyle()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 80)
+                                .background(AppColor.yellow500)
+                                .cornerRadius(AppRadius.menuButton)
+                        }
+                        .buttonStyle(.plain)
+                        .elevation1()
+                        
+                        NavigationLink(value: NavigationDestination.theory) {
+                            Text("Theory")
+                                .menuButtonTitleStyle()
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 80)
+                                .background(AppColor.yellow500)
+                                .cornerRadius(AppRadius.menuButton)
+                        }
+                        .buttonStyle(.plain)
+                        .elevation1()
                     }
-                    .buttonStyle(PlainButtonStyle())
-                    .elevation1()
-                    
-                    NavigationLink(value: NavigationDestination.dailyQuest) {
-                        Text("DAILY QUEST")
-                            .menuButtonTitleStyle()
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 82)
-                            .background(AppColor.yellow500)
-                            .cornerRadius(AppRadius.menuButton)
-                    }
-                    .buttonStyle(PlainButtonStyle())
-                    .elevation1()
-                    
-                    NavigationLink(value: NavigationDestination.settings) {
-                        Text("SETTINGS")
-                            .menuButtonTitleStyle()
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 82)
-                            .background(AppColor.yellow500)
-                            .cornerRadius(AppRadius.menuButton)
-                    }
-                    .buttonStyle(PlainButtonStyle())
-                    .elevation1()
-                    
-                    NavigationLink(value: NavigationDestination.theory) {
-                        Text("THEORY")
-                            .menuButtonTitleStyle()
-                            .frame(maxWidth: .infinity)
-                            .frame(height: 82)
-                            .background(AppColor.yellow500)
-                            .cornerRadius(AppRadius.menuButton)
-                    }
-                    .buttonStyle(PlainButtonStyle())
-                    .elevation1()
+                    .padding(.horizontal, AppSpacing.screenPaddingHorizontal)
                 }
                 .padding(.horizontal, AppSpacing.screenPaddingHorizontal)
                 
