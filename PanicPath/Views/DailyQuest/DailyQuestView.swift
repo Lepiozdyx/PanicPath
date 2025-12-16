@@ -16,23 +16,7 @@ struct DailyQuestView: View {
                     
                     Spacer()
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 18)
-                
-                ZStack {
-                    Text("DAILY QUEST")
-                        .panelTitleStyle()
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 14)
-                        .background(AppColor.backgroundSurface)
-                        .cornerRadius(AppRadius.pill)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: AppRadius.pill)
-                                .stroke(AppColor.gold500, lineWidth: 2)
-                        )
-                        .elevation()
-                }
-                .padding(.top, 20)
+                .padding()
                 
                 Spacer()
                 
@@ -40,11 +24,11 @@ struct DailyQuestView: View {
                     VStack(spacing: 20) {
                         HStack {
                             Image(systemName: "calendar")
-                                .font(.system(size: 24, weight: .bold))
+                                .font(.system(size: 24, weight: .heavy))
                                 .foregroundStyle(AppColor.gold500)
                             
                             Text(formattedDate(viewModel.currentQuest.date))
-                                .font(.system(size: 16, weight: .bold, design: .rounded))
+                                .font(.system(size: 16, weight: .heavy))
                                 .foregroundStyle(AppColor.textSecondary)
                         }
                         
@@ -53,17 +37,17 @@ struct DailyQuestView: View {
                         
                         VStack(spacing: 12) {
                             Text(viewModel.currentQuest.questType.description)
-                                .font(.system(size: 20, weight: .heavy, design: .rounded))
+                                .font(.system(size: 20, weight: .heavy))
                                 .foregroundStyle(AppColor.textPrimary)
                                 .multilineTextAlignment(.center)
                             
-                            HStack(spacing: 12) {
+                            HStack(spacing: 4) {
                                 Image(systemName: viewModel.currentQuest.isCompleted ? "checkmark.circle.fill" : "circle")
-                                    .font(.system(size: 32, weight: .bold))
+                                    .font(.system(size: 32, weight: .heavy))
                                     .foregroundStyle(viewModel.currentQuest.isCompleted ? AppColor.green500 : AppColor.textMuted)
                                 
                                 Text(viewModel.currentQuest.isCompleted ? "COMPLETED" : "ACTIVE")
-                                    .font(.system(size: 18, weight: .heavy, design: .rounded))
+                                    .font(.system(size: 18, weight: .heavy))
                                     .foregroundStyle(viewModel.currentQuest.isCompleted ? AppColor.green500 : AppColor.yellow500)
                             }
                         }
@@ -74,19 +58,34 @@ struct DailyQuestView: View {
                             
                             HStack {
                                 Text("Progress:")
-                                    .font(.system(size: 14, weight: .semibold, design: .rounded))
+                                    .font(.system(size: 14, weight: .bold))
                                     .foregroundStyle(AppColor.textSecondary)
                                 
                                 Spacer()
                                 
                                 Text("\(viewModel.currentQuest.gamesCompleted) / 3")
-                                    .font(.system(size: 16, weight: .heavy, design: .rounded))
+                                    .font(.system(size: 16, weight: .heavy))
                                     .foregroundStyle(AppColor.textPrimary)
                             }
                         }
                     }
+                    .padding(.top, AppSpacing.lg)
                 }
-                .padding(.horizontal, 24)
+                .padding()
+                .overlay(alignment: .top) {
+                    Text("Daily Quest")
+                        .panelTitleStyle()
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 14)
+                        .background(AppColor.backgroundSurface)
+                        .cornerRadius(AppRadius.pill)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: AppRadius.pill)
+                                .stroke(AppColor.gold500, lineWidth: 2)
+                        )
+                        .elevation()
+                        .offset(y: -12)
+                }
                 
                 Spacer()
             }

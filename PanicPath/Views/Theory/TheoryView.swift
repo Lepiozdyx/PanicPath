@@ -15,31 +15,17 @@ struct TheoryView: View {
                     
                     Spacer()
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 18)
+                .padding()
                 
-                ZStack {
-                    Text("THEORY")
-                        .panelTitleStyle()
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 14)
-                        .background(AppColor.backgroundSurface)
-                        .cornerRadius(AppRadius.pill)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: AppRadius.pill)
-                                .stroke(AppColor.gold500, lineWidth: 2)
-                        )
-                        .elevation()
-                }
-                .padding(.top, 20)
-                
-                ScrollView {
-                    Panel {
+                Panel {
+                    ScrollView {
                         VStack(alignment: .leading, spacing: 20) {
-                            TheorySection(
-                                title: "What is the Eisenhower Matrix?",
-                                content: "The Eisenhower Matrix is a time management method that helps you prioritize tasks by urgency and importance. It divides tasks into four quadrants to help you decide what to work on and what to delegate or eliminate."
-                            )
+                            Text("Eisenhower Matrix How to Prioritize Tasks")
+                                .tileTitleStyle()
+                            
+                            Text("The Eisenhower Matrix is a time management method that helps you prioritize tasks by urgency and importance. It divides tasks into four quadrants to help you decide what to work on and what to delegate or eliminate.")
+                                .font(.system(size: 16, weight: .regular))
+                                .foregroundStyle(AppColor.textSecondary)
                             
                             Divider()
                                 .background(AppColor.gold500)
@@ -71,19 +57,32 @@ struct TheoryView: View {
                             Divider()
                                 .background(AppColor.gold500)
                             
-                            TheorySection(
-                                title: "Game Rules",
-                                content: "You have 500 minutes in your Time Bank and 90 seconds to sort 25 tasks. Each task costs its duration in minutes. Penalties apply for poor placement:\n\n• DO NOW with tasks >60min: +20% penalty\n• DELEGATE with important tasks: +50% penalty\n• DELETE with important tasks: +100% penalty\n\nYour goal: maximize remaining time while sorting tasks correctly."
-                            )
+                            Text("You have 500 minutes in your Time Bank and 90 seconds to sort 25 tasks. Each task costs its duration in minutes. Penalties apply for poor placement:\n\n• DO NOW with tasks >60min: +20% penalty\n• DELEGATE with important tasks: +50% penalty\n• DELETE with important tasks: +100% penalty\n\nYour goal: maximize remaining time while sorting tasks correctly.")
+                                .font(.system(size: 16, weight: .regular))
+                                .foregroundStyle(AppColor.textSecondary)
                             
-                            TheorySection(
-                                title: "Real-Life Application",
-                                content: "Use this matrix daily to:\n\n• Reduce stress by planning ahead\n• Focus on what truly matters\n• Avoid burnout from constant urgency\n• Increase productivity and goal achievement\n• Create better work-life balance\n\nThe key is spending more time in the PLAN quadrant to prevent tasks from becoming urgent."
-                            )
+                            Text("Use this matrix daily to:\n\n• Reduce stress by planning ahead\n• Focus on what truly matters\n• Avoid burnout from constant urgency\n• Increase productivity and goal achievement\n• Create better work-life balance\n\nThe key is spending more time in the PLAN quadrant to prevent tasks from becoming urgent.")
+                                .font(.system(size: 16, weight: .regular))
+                                .foregroundStyle(AppColor.textSecondary)
                         }
                     }
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 32)
+                    .padding(.top, AppSpacing.lg)
+                    .scrollIndicators(.hidden)
+                }
+                .padding()
+                .overlay(alignment: .top) {
+                    Text("Theory")
+                        .panelTitleStyle()
+                        .padding(.horizontal, 24)
+                        .padding(.vertical, 14)
+                        .background(AppColor.backgroundSurface)
+                        .cornerRadius(AppRadius.pill)
+                        .overlay(
+                            RoundedRectangle(cornerRadius: AppRadius.pill)
+                                .stroke(AppColor.gold500, lineWidth: 2)
+                        )
+                        .elevation()
+                        .offset(y: -12)
                 }
             }
         }
@@ -97,23 +96,20 @@ struct TheorySection: View {
     var color: Color?
     
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                if let color = color {
-                    Circle()
-                        .fill(color)
-                        .frame(width: 12, height: 12)
+        HStack(spacing: 8) {
+            RoundedRectangle(cornerRadius: AppRadius.xs)
+                .fill(color ?? AppColor.gold500)
+                .frame(width: 130, height: 150)
+                .overlay {
+                    Text(title)
+                        .font(.system(size: 18, weight: .heavy))
+                        .foregroundStyle(AppColor.textPrimary)
                 }
-                
-                Text(title)
-                    .font(.system(size: 18, weight: .heavy, design: .rounded))
-                    .foregroundStyle(AppColor.textPrimary)
-            }
             
             Text(content)
-                .font(.system(size: 14, weight: .regular, design: .rounded))
+                .font(.system(size: 14, weight: .regular))
                 .foregroundStyle(AppColor.textSecondary)
-                .lineSpacing(4)
+                .lineSpacing(2)
         }
     }
 }

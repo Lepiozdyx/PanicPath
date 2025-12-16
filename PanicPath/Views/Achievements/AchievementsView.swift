@@ -16,11 +16,21 @@ struct AchievementsView: View {
                     
                     Spacer()
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 18)
+                .padding()
                 
-                ZStack {
-                    Text("ACHIEVEMENTS")
+                Spacer()
+                
+                Panel {
+                    VStack(spacing: 16) {
+                        ForEach(viewModel.achievements) { achievement in
+                            AchievementCardView(achievement: achievement)
+                        }
+                    }
+                    .padding(.top, AppSpacing.lg)
+                }
+                .padding()
+                .overlay(alignment: .top) {
+                    Text("Achievements")
                         .panelTitleStyle()
                         .padding(.horizontal, 24)
                         .padding(.vertical, 14)
@@ -31,18 +41,10 @@ struct AchievementsView: View {
                                 .stroke(AppColor.gold500, lineWidth: 2)
                         )
                         .elevation()
+                        .offset(y: -12)
                 }
-                .padding(.top, 20)
                 
-                ScrollView {
-                    VStack(spacing: 16) {
-                        ForEach(viewModel.achievements) { achievement in
-                            AchievementCardView(achievement: achievement)
-                        }
-                    }
-                    .padding(.horizontal, 18)
-                    .padding(.vertical, 32)
-                }
+                Spacer()
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -56,20 +58,19 @@ struct AchievementCardView: View {
     let achievement: Achievement
     
     var body: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 8) {
             Image(achievement.iconName)
                 .resizable()
                 .scaledToFit()
-                .frame(width: 52, height: 52)
-                .clipShape(Circle())
+                .frame(height: 52)
             
             VStack(alignment: .leading, spacing: 4) {
                 Text(achievement.title)
-                    .font(.system(size: 18, weight: .heavy, design: .rounded))
+                    .font(.system(size: 14, weight: .heavy))
                     .foregroundStyle(AppColor.textPrimary)
                 
                 Text(achievement.description)
-                    .font(.system(size: 12, weight: .bold, design: .rounded))
+                    .font(.system(size: 10, weight: .bold))
                     .foregroundStyle(AppColor.textSecondary)
                     .lineLimit(2)
             }
@@ -83,7 +84,7 @@ struct AchievementCardView: View {
                         .frame(width: 52, height: 52)
                     
                     Image(systemName: "checkmark")
-                        .font(.system(size: 22, weight: .heavy))
+                        .font(.system(size: 32, weight: .heavy))
                         .foregroundStyle(AppColor.backgroundBase)
                 }
             } else {
@@ -92,16 +93,14 @@ struct AchievementCardView: View {
                     .frame(width: 52, height: 52)
             }
         }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 10)
-        .frame(height: 74)
+        .padding()
+        .frame(height: 80)
         .background(AppColor.backgroundSurface)
-        .cornerRadius(AppRadius.lg)
+        .cornerRadius(AppRadius.sm)
         .overlay(
-            RoundedRectangle(cornerRadius: AppRadius.lg)
+            RoundedRectangle(cornerRadius: AppRadius.sm)
                 .stroke(AppColor.gold500, lineWidth: 2)
         )
-        .elevation()
     }
 }
 

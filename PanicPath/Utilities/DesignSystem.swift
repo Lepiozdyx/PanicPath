@@ -38,10 +38,10 @@ enum AppRadius {
     static let lg: CGFloat = 24
     static let xl: CGFloat = 28
     static let menuButton: CGFloat = 10
-    static let panel: CGFloat = 24
+    static let panel: CGFloat = 20
     static let tile: CGFloat = 22
-    static let iconButton: CGFloat = 14
-    static let pill: CGFloat = 16
+    static let iconButton: CGFloat = 8
+    static let pill: CGFloat = 8
 }
 
 enum AppSpacing {
@@ -133,7 +133,7 @@ struct PanelTitleStyle: ViewModifier {
 struct MenuButtonTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 34, weight: .heavy, design: .default))
+            .font(.system(size: 32, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
             .outlinedText(color: AppColor.backgroundBase, width: 1)
             .textShadow()
@@ -145,7 +145,7 @@ struct TileTitleStyle: ViewModifier {
         content
             .font(.system(size: 24, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
-            .outlinedText(color: AppColor.backgroundBase, width: 1.5)
+            .outlinedText(color: AppColor.backgroundBase, width: 1)
             .textShadow()
     }
 }

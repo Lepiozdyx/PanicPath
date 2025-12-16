@@ -16,11 +16,27 @@ struct SettingsView: View {
                     
                     Spacer()
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 18)
+                .padding()
                 
-                ZStack {
-                    Text("SETTINGS")
+                Spacer()
+                
+                Panel {
+                    HStack {
+                        Text("Music")
+                            .font(.system(size: 18, weight: .heavy))
+                            .foregroundStyle(AppColor.textPrimary)
+                        
+                        Spacer()
+                        
+                        Toggle("", isOn: $viewModel.settings.isMusicEnabled)
+                            .labelsHidden()
+                            .tint(AppColor.green500)
+                    }
+                    .padding(AppSpacing.xxl)
+                }
+                .padding()
+                .overlay(alignment: .top) {
+                    Text("Settings")
                         .panelTitleStyle()
                         .padding(.horizontal, 24)
                         .padding(.vertical, 14)
@@ -31,31 +47,8 @@ struct SettingsView: View {
                                 .stroke(AppColor.gold500, lineWidth: 2)
                         )
                         .elevation()
+                        .offset(y: -12)
                 }
-                .padding(.top, 20)
-                
-                Spacer()
-                
-                Panel {
-                    HStack {
-                        HStack(spacing: 12) {
-                            Image(systemName: "music.note")
-                                .font(.system(size: 24, weight: .bold))
-                                .foregroundStyle(AppColor.gold500)
-                            
-                            Text("Music")
-                                .font(.system(size: 18, weight: .heavy, design: .rounded))
-                                .foregroundStyle(AppColor.textPrimary)
-                        }
-                        
-                        Spacer()
-                        
-                        Toggle("", isOn: $viewModel.settings.isMusicEnabled)
-                            .labelsHidden()
-                            .tint(AppColor.green500)
-                    }
-                }
-                .padding(.horizontal, 24)
                 
                 Spacer()
             }
