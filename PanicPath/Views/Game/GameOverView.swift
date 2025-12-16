@@ -11,22 +11,7 @@ struct GameOverView: View {
             AppColor.overlayDim
                 .ignoresSafeArea()
             
-            VStack(spacing: 0) {
-                ZStack {
-                    Text("GAME OVER")
-                        .panelTitleStyle()
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 14)
-                        .background(AppColor.backgroundSurface)
-                        .cornerRadius(AppRadius.pill)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: AppRadius.pill)
-                                .stroke(AppColor.gold500, lineWidth: 2)
-                        )
-                        .elevation()
-                        .offset(y: -28)
-                }
-                
+            Panel {
                 VStack(spacing: 22) {
                     VStack(spacing: 16) {
                         StatRow(label: "ACCURACY", value: String(format: "%.0f%%", gameState.accuracy))
@@ -40,20 +25,31 @@ struct GameOverView: View {
                         .padding(.horizontal, 16)
                     
                     VStack(spacing: 12) {
-                        CTAButton(title: "MENU", action: onMenu)
-                        CTAButton(title: "RETRY", action: onRetry)
                         CTAButton(title: "ANALYSIS", action: onAnalysis)
+                            .padding(.horizontal, AppSpacing.xxl)
+                        
+                        HStack(spacing: 12){
+                            CTAButton(title: "MENU", action: onMenu)
+                            CTAButton(title: "RETRY", action: onRetry)
+                        }
                     }
                 }
-                .padding(18)
-                .background(AppColor.backgroundSurface)
-                .cornerRadius(AppRadius.panel)
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppRadius.panel)
-                        .stroke(AppColor.gold500, lineWidth: 2)
-                )
-                .elevation()
-                .padding(.horizontal, 24)
+                .padding(.top, AppSpacing.lg)
+            }
+            .padding()
+            .overlay(alignment: .top) {
+                Text("Game Over")
+                    .panelTitleStyle()
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 14)
+                    .background(AppColor.backgroundSurface)
+                    .cornerRadius(AppRadius.pill)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppRadius.pill)
+                            .stroke(AppColor.gold500, lineWidth: 2)
+                    )
+                    .elevation()
+                    .offset(y: -12)
             }
         }
     }
@@ -79,3 +75,16 @@ struct StatRow: View {
     }
 }
 
+#Preview {
+    GameOverView(
+        gameState: {
+            var state = GameState()
+            state.mistakes = 2
+            state.timeBank = 180
+            return state
+        }(),
+        onMenu: {},
+        onRetry: {},
+        onAnalysis: {}
+    )
+}

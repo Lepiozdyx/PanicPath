@@ -71,3 +71,19 @@ struct TaskCardView: View {
         .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
+
+#Preview {
+    TaskCarouselView(gameViewModel: {
+        let vm = GameViewModel()
+        vm.gameState.tasks = [
+            GameTask(title: "Complete urgent report", duration: 120, correctQuadrant: .doNow),
+            GameTask(title: "Read newsletter", duration: 15, correctQuadrant: .delete),
+            GameTask(title: "Plan next sprint", duration: 60, correctQuadrant: .plan),
+            GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate),
+            GameTask(title: "Schedule meeting", duration: 10, correctQuadrant: .delegate)
+        ]
+        vm.gameState.selectedTaskId = vm.gameState.tasks.first?.id
+        return vm
+    }())
+    .background(AppColor.backgroundBase)
+}

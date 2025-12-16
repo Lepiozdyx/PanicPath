@@ -84,3 +84,6 @@ struct PlayView: View {
     }
 }
 
+#Preview {
+    PlayView()
+}

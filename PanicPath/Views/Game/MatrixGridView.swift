@@ -58,3 +58,17 @@ struct MatrixTileView: View {
         .accessibilityHint(hasSelectedTask ? "Tap to place selected task" : "Select a task first")
     }
 }
+
+#Preview {
+    MatrixGridView(gameViewModel: {
+        let vm = GameViewModel()
+        vm.gameState.tasks = [
+            GameTask(title: "Complete project", duration: 120, correctQuadrant: .doNow),
+            GameTask(title: "Plan strategy", duration: 90, correctQuadrant: .plan)
+        ]
+        vm.gameState.selectedTaskId = vm.gameState.tasks.first?.id
+        return vm
+    }())
+    .padding()
+    .background(AppColor.backgroundBase)
+}

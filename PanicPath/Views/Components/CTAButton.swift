@@ -7,9 +7,9 @@ struct CTAButton: View {
     var body: some View {
         Button(action: action) {
             Text(title)
-                .font(.system(size: 20, weight: .heavy, design: .rounded))
+                .font(.system(size: 20, weight: .heavy))
                 .foregroundStyle(AppColor.textPrimary)
-                .outlinedText(color: AppColor.backgroundBase, width: 2)
+                .outlinedText(color: AppColor.backgroundBase, width: 1)
                 .textShadow()
                 .frame(maxWidth: .infinity)
                 .frame(height: 54)

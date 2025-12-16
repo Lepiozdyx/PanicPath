@@ -9,22 +9,7 @@ struct AnalysisView: View {
             AppColor.overlayDim
                 .ignoresSafeArea()
             
-            VStack(spacing: 0) {
-                ZStack {
-                    Text("ANALYSIS")
-                        .panelTitleStyle()
-                        .padding(.horizontal, 24)
-                        .padding(.vertical, 14)
-                        .background(AppColor.backgroundSurface)
-                        .cornerRadius(AppRadius.pill)
-                        .overlay(
-                            RoundedRectangle(cornerRadius: AppRadius.pill)
-                                .stroke(AppColor.gold500, lineWidth: 2)
-                        )
-                        .elevation()
-                        .offset(y: -28)
-                }
-                
+            Panel {
                 VStack(spacing: 0) {
                     ScrollView {
                         VStack(spacing: 12) {
@@ -34,6 +19,7 @@ struct AnalysisView: View {
                         }
                         .padding(.vertical, 12)
                     }
+                    .scrollIndicators(.hidden)
                     .frame(maxHeight: 400)
                     
                     Divider()
@@ -44,18 +30,39 @@ struct AnalysisView: View {
                     CTAButton(title: "CLOSE", action: onClose)
                         .padding(.bottom, 12)
                 }
-                .padding(18)
-                .background(AppColor.backgroundSurface)
-                .cornerRadius(AppRadius.panel)
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppRadius.panel)
-                        .stroke(AppColor.gold500, lineWidth: 2)
-                )
                 .elevation()
-                .padding(.horizontal, 24)
+                .padding(.top, AppSpacing.lg)
+            }
+            .padding()
+            .overlay(alignment: .top) {
+                Text("Analysis")
+                    .panelTitleStyle()
+                    .padding(.horizontal, 24)
+                    .padding(.vertical, 14)
+                    .background(AppColor.backgroundSurface)
+                    .cornerRadius(AppRadius.pill)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: AppRadius.pill)
+                            .stroke(AppColor.gold500, lineWidth: 2)
+                    )
+                    .elevation()
+                    .offset(y: -12)
             }
         }
     }
+}
+
+#Preview {
+    AnalysisView(
+        analysis: [
+            (task: GameTask(title: "Complete project proposal", duration: 120, correctQuadrant: .doNow), isCorrect: true),
+            (task: GameTask(title: "Read industry newsletter", duration: 15, correctQuadrant: .delete), isCorrect: false),
+            (task: GameTask(title: "Plan Q4 strategy", duration: 90, correctQuadrant: .plan), isCorrect: true),
+            (task: GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate), isCorrect: true),
+            (task: GameTask(title: "Fix critical bug", duration: 60, correctQuadrant: .doNow), isCorrect: false)
+        ],
+        onClose: {}
+    )
 }
 
 struct AnalysisRowView: View {
