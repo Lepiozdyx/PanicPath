@@ -18,10 +18,21 @@ final class StorageManager {
     
     func loadAchievements() -> [Achievement] {
         guard let data = userDefaults.data(forKey: achievementsKey),
-              let achievements = try? JSONDecoder().decode([Achievement].self, from: data) else {
+              let savedAchievements = try? JSONDecoder().decode([Achievement].self, from: data) else {
             return Achievement.all
         }
-        return achievements
+        
+        let achievementsDict = Dictionary(uniqueKeysWithValues: savedAchievements.map { ($0.id, $0.isUnlocked) })
+        
+        return Achievement.all.map { achievement in
+            Achievement(
+                id: achievement.id,
+                title: achievement.title,
+                description: achievement.description,
+                iconName: achievement.iconName,
+                isUnlocked: achievementsDict[achievement.id] ?? false
+            )
+        }
     }
     
     func saveDailyQuest(_ quest: DailyQuest) {
