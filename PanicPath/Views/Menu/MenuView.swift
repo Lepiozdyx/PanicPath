@@ -112,7 +112,6 @@ struct MenuView: View {
                 break
             }
         }
-
     }
 }
 

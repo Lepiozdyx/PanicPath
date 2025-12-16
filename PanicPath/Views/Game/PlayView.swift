@@ -12,26 +12,26 @@ struct PlayView: View {
             BackgroundView()
             
             VStack(spacing: 20) {
-                HStack {
+                HStack(alignment: .top) {
                     IconButton(systemName: "arrow.left", action:  {
                         dismiss()
                     }, accessibilityLabel: "Back to menu")
-                    
-                    Spacer()
                     
                     IconButton(systemName: "arrow.counterclockwise", action:  {
                         gameViewModel.resetGame()
                         showGameOver = false
                         showAnalysis = false
                     }, accessibilityLabel: "Reset game")
+                    
+                    Spacer()
+                    
+                    VStack(alignment: .trailing, spacing: 12) {
+                        TimeChip(label: "Time Remaining:", value: "\(gameViewModel.gameState.timeBank)m")
+                        TimeChip(label: "Timer:", value: "\(gameViewModel.gameState.sortTimer)s")
+                    }
                 }
-                .padding(.horizontal, 18)
-                .padding(.top, 18)
+                .padding()
                 
-                HStack(spacing: 12) {
-                    TimeChip(label: "Time:", value: "\(gameViewModel.gameState.timeBank)m")
-                    TimeChip(label: "Timer:", value: "\(gameViewModel.gameState.sortTimer)s")
-                }
                 
                 MatrixGridView(gameViewModel: gameViewModel)
                 
@@ -39,7 +39,6 @@ struct PlayView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 TaskCarouselView(gameViewModel: gameViewModel)
-                    .background(AppColor.backgroundBase.opacity(0.9))
             }
             
             if showGameOver {
