@@ -1,6 +1,9 @@
 import SwiftUI
 
 struct MenuView: View {
+    @Environment(\.scenePhase) private var phase
+    @ObservedObject private var sound = SoundManager.shared
+    
     var body: some View {
         ZStack {
             BackgroundView()
@@ -96,6 +99,20 @@ struct MenuView: View {
                 TheoryView()
             }
         }
+        .onAppear {
+            sound.playMusic()
+        }
+        .onChange(of: phase) { _, newValue in
+            switch newValue {
+            case .active:
+                sound.playMusic()
+            case .background, .inactive:
+                sound.stopMusic()
+            @unknown default:
+                break
+            }
+        }
+
     }
 }
 

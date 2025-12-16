@@ -1,32 +1,18 @@
 import SwiftUI
-import Combine
 import AVFoundation
+import Combine
 
 @MainActor
 class SoundManager: ObservableObject {
     
     static let shared = SoundManager()
     
-    @Published var isSoundOn: Bool {
-        didSet {
-            defaults.set(isSoundOn, forKey: soundKey)
-            
-            if !isSoundOn && isMusicOn {
-                isMusicOn = false
-            }
-        }
-    }
-    
     @Published var isMusicOn: Bool {
         didSet {
             defaults.set(isMusicOn, forKey: musicKey)
             
             if isMusicOn {
-                if isSoundOn {
-                    playMusic()
-                } else {
-                    isMusicOn = false
-                }
+                playMusic()
             } else {
                 stopMusic()
             }
@@ -35,55 +21,19 @@ class SoundManager: ObservableObject {
     
     private let defaults = UserDefaults.standard
     private var audioPlayer: AVAudioPlayer?
-    private var soundPlayer: AVAudioPlayer?
     
-    private let soundKey = "appsound"
     private let musicKey = "appmusic"
-    
-    private let buttonSoundName = "click"
     private let musicName = "music"
     
     private init() {
-        self.isSoundOn = true
-        self.isMusicOn = true
-        
-        if defaults.object(forKey: soundKey) != nil {
-            self.isSoundOn = defaults.bool(forKey: soundKey)
-        } else {
-            defaults.set(true, forKey: soundKey)
-        }
-        
-        if defaults.object(forKey: musicKey) != nil {
-            self.isMusicOn = defaults.bool(forKey: musicKey)
-        } else {
-            defaults.set(true, forKey: musicKey)
-        }
+        self.isMusicOn = defaults.bool(forKey: musicKey)
         
         setupAudio()
-        fetchMusic()
-        fetchSound()
+        loadMusic()
     }
-    
-    func toggleSound() {
-        isSoundOn.toggle()
-    }
-    
-    func toggleMusic() {
-        if !isSoundOn && !isMusicOn {
-            return
-        }
-        isMusicOn.toggle()
-    }
-    
-    func play() {
-        guard isSoundOn, let player = soundPlayer else { return }
-        player.currentTime = 0
-        player.play()
-    }
-
     
     func playMusic() {
-        guard isSoundOn, isMusicOn, let player = audioPlayer, !player.isPlaying else { return }
+        guard isMusicOn, let player = audioPlayer, !player.isPlaying else { return }
         player.play()
     }
     
@@ -95,37 +45,16 @@ class SoundManager: ObservableObject {
         do {
             try AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default)
             try AVAudioSession.sharedInstance().setActive(true)
-        } catch {
-            print(error)
-        }
+        } catch {}
     }
     
-    private func fetchSound() {
-        guard let url = Bundle.main.url(
-            forResource: buttonSoundName,
-            withExtension: "mp3"
-        ) else { return }
-        
-        do {
-            soundPlayer = try AVAudioPlayer(contentsOf: url)
-            soundPlayer?.prepareToPlay()
-        } catch {
-            print(error.localizedDescription)
-        }
-    }
-    
-    private func fetchMusic() {
-        guard let url = Bundle.main.url(
-            forResource: musicName,
-            withExtension: "mp3"
-        ) else { return }
+    private func loadMusic() {
+        guard let url = Bundle.main.url(forResource: musicName, withExtension: "mp3") else { return }
         
         do {
             audioPlayer = try AVAudioPlayer(contentsOf: url)
             audioPlayer?.numberOfLoops = -1
             audioPlayer?.prepareToPlay()
-        } catch {
-            print(error.localizedDescription)
-        }
+        } catch {}
     }
 }

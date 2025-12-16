@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct SettingsView: View {
-    @State private var viewModel = SettingsViewModel()
+    @ObservedObject private var sound = SoundManager.shared
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
@@ -28,7 +28,7 @@ struct SettingsView: View {
                         
                         Spacer()
                         
-                        Toggle("", isOn: $viewModel.settings.isMusicEnabled)
+                        Toggle("", isOn: $sound.isMusicOn)
                             .labelsHidden()
                             .tint(AppColor.green500)
                     }
@@ -54,9 +54,6 @@ struct SettingsView: View {
             }
         }
         .navigationBarBackButtonHidden(true)
-        .onChange(of: viewModel.settings.isMusicEnabled) { _, _ in
-            viewModel.toggleMusic()
-        }
     }
 }
 

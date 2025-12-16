@@ -48,19 +48,5 @@ final class StorageManager {
         }
         return quest
     }
-    
-    func saveSettings(_ settings: Settings) {
-        if let encoded = try? JSONEncoder().encode(settings) {
-            userDefaults.set(encoded, forKey: settingsKey)
-        }
-    }
-    
-    func loadSettings() -> Settings {
-        guard let data = userDefaults.data(forKey: settingsKey),
-              let settings = try? JSONDecoder().decode(Settings.self, from: data) else {
-            return Settings()
-        }
-        return settings
-    }
 }
 
