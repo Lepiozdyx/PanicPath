@@ -60,7 +60,7 @@ struct TaskCardView: View {
             RoundedRectangle(cornerRadius: AppRadius.lg)
                 .stroke(isSelected ? AppColor.gold500 : Color.clear, lineWidth: 3)
         )
-        .elevation1()
+        .elevation()
         .scaleEffect(isSelected ? 1.05 : 1.0)
         .animation(.easeInOut(duration: 0.2), value: isSelected)
         .onTapGesture {

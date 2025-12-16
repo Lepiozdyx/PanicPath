@@ -30,7 +30,7 @@ struct SettingsView: View {
                             RoundedRectangle(cornerRadius: AppRadius.pill)
                                 .stroke(AppColor.gold500, lineWidth: 2)
                         )
-                        .elevation1()
+                        .elevation()
                 }
                 .padding(.top, 20)
                 

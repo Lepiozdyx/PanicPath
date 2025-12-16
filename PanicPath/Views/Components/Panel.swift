@@ -16,7 +16,7 @@ struct Panel<Content: View>: View {
                 RoundedRectangle(cornerRadius: AppRadius.panel)
                     .stroke(AppColor.gold500, lineWidth: 2)
             )
-            .elevation2()
+            .elevation()
     }
 }
 #Preview {

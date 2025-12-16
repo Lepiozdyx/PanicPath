@@ -23,7 +23,7 @@ struct GameOverView: View {
                             RoundedRectangle(cornerRadius: AppRadius.pill)
                                 .stroke(AppColor.gold500, lineWidth: 2)
                         )
-                        .elevation1()
+                        .elevation()
                         .offset(y: -28)
                 }
                 
@@ -52,7 +52,7 @@ struct GameOverView: View {
                     RoundedRectangle(cornerRadius: AppRadius.panel)
                         .stroke(AppColor.gold500, lineWidth: 2)
                 )
-                .elevation2()
+                .elevation()
                 .padding(.horizontal, 24)
             }
         }

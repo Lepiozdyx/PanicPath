@@ -21,7 +21,7 @@ struct CTAButton: View {
                 )
         }
         .buttonStyle(.plain)
-        .elevation1()
+        .elevation()
     }
 }
 

@@ -19,7 +19,7 @@ struct IconButton: View {
                 )
         }
         .buttonStyle(.plain)
-        .elevation1()
+        .elevation()
         .accessibilityLabel(accessibilityLabel ?? "")
     }
 }

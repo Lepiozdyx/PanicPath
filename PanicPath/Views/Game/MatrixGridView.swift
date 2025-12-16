@@ -48,7 +48,7 @@ struct MatrixTileView: View {
             RoundedRectangle(cornerRadius: AppRadius.tile)
                 .stroke(hasSelectedTask ? AppColor.white500 : AppColor.gold500, lineWidth: hasSelectedTask ? 4 : 2)
         )
-        .elevation2()
+        .elevation()
         .scaleEffect(hasSelectedTask ? 1.02 : 1.0)
         .animation(.easeInOut(duration: 0.2), value: hasSelectedTask)
         .onTapGesture {

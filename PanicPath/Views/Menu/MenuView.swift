@@ -11,7 +11,7 @@ struct MenuView: View {
                 RoundedRectangle(cornerRadius: AppRadius.xl)
                     .fill(AppColor.green500)
                     .frame(width: 150, height: 150)
-                    .elevation1()
+                    .elevation()
                 
                 Spacer()
                 
@@ -25,7 +25,7 @@ struct MenuView: View {
                             .cornerRadius(AppRadius.menuButton)
                     }
                     .buttonStyle(.plain)
-                    .elevation2()
+                    .elevation()
                     
                     VStack(spacing: AppSpacing.buttonStackSpacing) {
                         NavigationLink(value: NavigationDestination.achievements) {
@@ -37,7 +37,7 @@ struct MenuView: View {
                                 .cornerRadius(AppRadius.menuButton)
                         }
                         .buttonStyle(.plain)
-                        .elevation1()
+                        .elevation()
                         
                         NavigationLink(value: NavigationDestination.dailyQuest) {
                             Text("Daily Quest")
@@ -48,7 +48,7 @@ struct MenuView: View {
                                 .cornerRadius(AppRadius.menuButton)
                         }
                         .buttonStyle(.plain)
-                        .elevation1()
+                        .elevation()
                         
                         NavigationLink(value: NavigationDestination.settings) {
                             Text("Settings")
@@ -59,7 +59,7 @@ struct MenuView: View {
                                 .cornerRadius(AppRadius.menuButton)
                         }
                         .buttonStyle(.plain)
-                        .elevation1()
+                        .elevation()
                         
                         NavigationLink(value: NavigationDestination.theory) {
                             Text("Theory")
@@ -70,7 +70,7 @@ struct MenuView: View {
                                 .cornerRadius(AppRadius.menuButton)
                         }
                         .buttonStyle(.plain)
-                        .elevation1()
+                        .elevation()
                     }
                     .padding(.horizontal, AppSpacing.screenPaddingHorizontal)
                 }

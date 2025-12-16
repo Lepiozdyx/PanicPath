@@ -103,12 +103,8 @@ extension View {
         modifier(OutlinedTextModifier(outlineColor: color, outlineWidth: width))
     }
     
-    func elevation1() -> some View {
+    func elevation() -> some View {
         shadow(color: .black.opacity(0.25), radius: 10, x: 0, y: 6)
-    }
-    
-    func elevation2() -> some View {
-        shadow(color: .black.opacity(0.35), radius: 16, x: 0, y: 10)
     }
     
     func textShadow() -> some View {
