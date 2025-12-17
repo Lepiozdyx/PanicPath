@@ -124,7 +124,7 @@ struct ScreenTitleStyle: ViewModifier {
 struct PanelTitleStyle: ViewModifier {
     func body(content: Content) -> some View {
         content
-            .font(.system(size: 22, weight: .heavy, design: .default))
+            .font(.system(size: 20, weight: .heavy, design: .default))
             .foregroundStyle(AppColor.textPrimary)
             .textShadow()
     }

@@ -46,7 +46,7 @@ struct MatrixTileView: View {
     var body: some View {
         VStack(spacing: 6) {
             Text(quadrant.title)
-                .tileTitleStyle()
+                .panelTitleStyle()
             
             Text(quadrant.subtitle)
                 .font(.system(size: 12, weight: .bold, design: .rounded))

@@ -1,18 +1,28 @@
 import Foundation
 
 final class GameEngine {
+    func getTimeCostMultiplier(for quadrant: Quadrant) -> Double {
+        switch quadrant {
+        case .doNow: return 0.6
+        case .plan: return 0.2
+        case .delegate: return 0.05
+        case .delete: return 0.0
+        }
+    }
+    
     func calculatePenalty(task: GameTask, placement: Quadrant) -> Int {
-        if placement == .doNow && task.duration > 60 {
+        let isCorrectPlacement = task.correctQuadrant == placement
+        let isImportantTask = task.correctQuadrant == .doNow || task.correctQuadrant == .plan
+        
+        if placement == .doNow && task.duration > 60 && !isCorrectPlacement {
             return Int(Double(task.duration) * 0.2)
         }
         
-        let isImportantTask = task.correctQuadrant == .doNow || task.correctQuadrant == .plan
-        
-        if isImportantTask && placement == .delegate {
+        if isImportantTask && placement == .delegate && !isCorrectPlacement {
             return Int(Double(task.duration) * 0.5)
         }
         
-        if isImportantTask && placement == .delete {
+        if isImportantTask && placement == .delete && !isCorrectPlacement {
             return Int(Double(task.duration) * 1.0)
         }
         

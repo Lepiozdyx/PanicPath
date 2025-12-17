@@ -13,10 +13,8 @@ struct MenuView: View {
                 
                 RoundedRectangle(cornerRadius: AppRadius.xl)
                     .fill(AppColor.green500)
-                    .frame(width: 150, height: 150)
+                    .frame(width: 100, height: 100)
                     .elevation()
-                
-                Spacer()
                 
                 VStack(spacing: AppSpacing.buttonStackSpacing) {
                     NavigationLink(value: NavigationDestination.play) {

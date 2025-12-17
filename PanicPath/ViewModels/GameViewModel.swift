@@ -57,8 +57,11 @@ final class GameViewModel {
         tasks[taskIndex].playerQuadrant = quadrant
         placedTasks[task.id] = quadrant
         
+        let multiplier = gameEngine.getTimeCostMultiplier(for: quadrant)
+        let timeCost = Int(Double(task.duration) * multiplier)
         let penalty = gameEngine.calculatePenalty(task: task, placement: quadrant)
-        timeBank -= (task.duration + penalty)
+        
+        timeBank -= (timeCost + penalty)
         totalPenalties += penalty
         
         if task.correctQuadrant != quadrant {

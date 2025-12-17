@@ -34,7 +34,7 @@ struct TaskCarouselView: View {
                 }
             }
             .padding(.horizontal, 20)
-            .padding(.vertical, 16)
+            .padding(.vertical, 32)
         }
     }
 }
