@@ -3,22 +3,44 @@ import Observation
 
 @Observable
 final class GameViewModel {
-    var gameState: GameState
+    var timeBank: Int = 500
+    var sortTimer: Int = 90
+    var tasks: [GameTask] = []
+    var mistakes: Int = 0
+    var isGameOver: Bool = false
     var achievements: [Achievement]
+    
+    @ObservationIgnored var placedTasks: [UUID: Quadrant] = [:]
+    @ObservationIgnored var totalPenalties: Int = 0
+    @ObservationIgnored var startTime: Date?
+    @ObservationIgnored var consecutiveCorrect: Int = 0
     
     private let gameEngine = GameEngine()
     private let storageManager = StorageManager.shared
     @ObservationIgnored private var gameTimerTask: Task<Void, Never>?
     
     init() {
-        self.gameState = GameState()
         self.achievements = storageManager.loadAchievements()
     }
     
+    var unplacedTasks: [GameTask] {
+        tasks.filter { $0.playerQuadrant == nil }
+    }
+    
+    var allTasksPlaced: Bool {
+        placedTasks.count == tasks.count
+    }
+    
     func startGame() {
-        gameState = GameState()
-        gameState.tasks = TaskDataProvider.getAllTasks()
-        gameState.startTime = Date()
+        timeBank = 500
+        sortTimer = 90
+        tasks = TaskDataProvider.getAllTasks()
+        placedTasks = [:]
+        mistakes = 0
+        totalPenalties = 0
+        isGameOver = false
+        startTime = Date()
+        consecutiveCorrect = 0
         startTimer()
     }
     
@@ -28,37 +50,37 @@ final class GameViewModel {
     }
     
     func placeTask(_ task: GameTask, in quadrant: Quadrant) {
-        guard let taskIndex = gameState.tasks.firstIndex(where: { $0.id == task.id }) else {
+        guard let taskIndex = tasks.firstIndex(where: { $0.id == task.id }) else {
             return
         }
         
-        gameState.tasks[taskIndex].playerQuadrant = quadrant
-        gameState.placedTasks[task.id] = quadrant
+        tasks[taskIndex].playerQuadrant = quadrant
+        placedTasks[task.id] = quadrant
         
         let penalty = gameEngine.calculatePenalty(task: task, placement: quadrant)
-        gameState.timeBank -= (task.duration + penalty)
-        gameState.totalPenalties += penalty
+        timeBank -= (task.duration + penalty)
+        totalPenalties += penalty
         
         if task.correctQuadrant != quadrant {
-            gameState.mistakes += 1
-            gameState.consecutiveCorrect = 0
+            mistakes += 1
+            consecutiveCorrect = 0
         } else {
-            gameState.consecutiveCorrect += 1
+            consecutiveCorrect += 1
         }
         
-        if gameState.allTasksPlaced {
+        if allTasksPlaced {
             endGame()
         }
     }
     
     private func startTimer() {
         gameTimerTask?.cancel()
-        gameTimerTask = Task {
-            while gameState.sortTimer > 0 && !gameState.isGameOver {
+        gameTimerTask = Task { [weak self] in
+            while let self, sortTimer > 0, !isGameOver {
                 try? await Task.sleep(for: .seconds(1))
                 if !Task.isCancelled {
-                    gameState.sortTimer -= 1
-                    if gameState.sortTimer == 0 {
+                    sortTimer -= 1
+                    if sortTimer == 0 {
                         endGame()
                     }
                 }
@@ -68,15 +90,41 @@ final class GameViewModel {
     
     func endGame() {
         gameTimerTask?.cancel()
-        gameState.isGameOver = true
+        isGameOver = true
+        
+        let gameState = GameState(
+            timeBank: timeBank,
+            sortTimer: sortTimer,
+            tasks: tasks,
+            placedTasks: placedTasks,
+            mistakes: mistakes,
+            totalPenalties: totalPenalties,
+            isGameOver: isGameOver,
+            startTime: startTime,
+            consecutiveCorrect: consecutiveCorrect
+        )
         
         achievements = gameEngine.checkAchievements(gameState: gameState, currentAchievements: achievements)
         storageManager.saveAchievements(achievements)
     }
     
     func getAnalysis() -> [(task: GameTask, isCorrect: Bool)] {
-        gameState.tasks.map { task in
+        tasks.map { task in
             (task: task, isCorrect: task.isCorrect)
         }
+    }
+    
+    func getGameState() -> GameState {
+        GameState(
+            timeBank: timeBank,
+            sortTimer: sortTimer,
+            tasks: tasks,
+            placedTasks: placedTasks,
+            mistakes: mistakes,
+            totalPenalties: totalPenalties,
+            isGameOver: isGameOver,
+            startTime: startTime,
+            consecutiveCorrect: consecutiveCorrect
+        )
     }
 }

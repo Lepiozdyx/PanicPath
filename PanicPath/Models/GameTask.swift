@@ -1,6 +1,6 @@
 import Foundation
 
-struct GameTask: Identifiable, Codable, Sendable {
+struct GameTask: Identifiable, Codable, Sendable, Equatable {
     let id: UUID
     let title: String
     let duration: Int

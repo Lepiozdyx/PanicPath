@@ -1,6 +1,6 @@
 import Foundation
 
-struct GameState: Codable {
+struct GameState: Codable, Equatable {
     var timeBank: Int
     var sortTimer: Int
     var tasks: [GameTask]
@@ -11,16 +11,26 @@ struct GameState: Codable {
     var startTime: Date?
     var consecutiveCorrect: Int
     
-    init() {
-        self.timeBank = 500
-        self.sortTimer = 90
-        self.tasks = []
-        self.placedTasks = [:]
-        self.mistakes = 0
-        self.totalPenalties = 0
-        self.isGameOver = false
-        self.startTime = nil
-        self.consecutiveCorrect = 0
+    init(
+        timeBank: Int = 500,
+        sortTimer: Int = 90,
+        tasks: [GameTask] = [],
+        placedTasks: [UUID: Quadrant] = [:],
+        mistakes: Int = 0,
+        totalPenalties: Int = 0,
+        isGameOver: Bool = false,
+        startTime: Date? = nil,
+        consecutiveCorrect: Int = 0
+    ) {
+        self.timeBank = timeBank
+        self.sortTimer = sortTimer
+        self.tasks = tasks
+        self.placedTasks = placedTasks
+        self.mistakes = mistakes
+        self.totalPenalties = totalPenalties
+        self.isGameOver = isGameOver
+        self.startTime = startTime
+        self.consecutiveCorrect = consecutiveCorrect
     }
     
     var accuracy: Double {

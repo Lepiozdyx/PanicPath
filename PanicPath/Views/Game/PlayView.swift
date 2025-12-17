@@ -15,8 +15,8 @@ struct PlayView: View {
             
             VStack(spacing: 20) {
                 HeaderView(
-                    timeBank: gameViewModel.gameState.timeBank,
-                    sortTimer: gameViewModel.gameState.sortTimer,
+                    timeBank: gameViewModel.timeBank,
+                    sortTimer: gameViewModel.sortTimer,
                     onBack: { dismiss() },
                     onReset: {
                         gameViewModel.resetGame()
@@ -34,7 +34,7 @@ struct PlayView: View {
             }
             .safeAreaInset(edge: .bottom) {
                 TaskCarouselView(
-                    unplacedTasks: gameViewModel.gameState.tasks.filter { $0.playerQuadrant == nil },
+                    unplacedTasks: gameViewModel.unplacedTasks,
                     dragStateManager: dragStateManager,
                     quadrantFrames: quadrantFrames,
                     onDrop: { task, quadrant in
@@ -43,16 +43,11 @@ struct PlayView: View {
                 )
             }
             
-            if let task = dragStateManager.task, dragStateManager.isDragging {
-                TaskCardContent(task: task)
-                    .position(dragStateManager.position)
-                    .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
-                    .allowsHitTesting(false)
-            }
+            DraggingTaskOverlay(dragStateManager: dragStateManager)
             
             if showGameOver {
                 GameOverView(
-                    gameState: gameViewModel.gameState,
+                    gameState: gameViewModel.getGameState(),
                     onMenu: {
                         dismiss()
                     },
@@ -78,15 +73,30 @@ struct PlayView: View {
         }
         .navigationBarBackButtonHidden(true)
         .onAppear {
-            if gameViewModel.gameState.tasks.isEmpty {
+            if gameViewModel.tasks.isEmpty {
                 gameViewModel.startGame()
             }
         }
-        .onChange(of: gameViewModel.gameState.isGameOver) { _, newValue in
+        .onChange(of: gameViewModel.isGameOver) { _, newValue in
             if newValue {
                 showGameOver = true
-                let isSuccess = gameViewModel.gameState.mistakes == 0
+                let isSuccess = gameViewModel.mistakes == 0
                 dailyQuestViewModel.onGamePlayed(completed: isSuccess)
+            }
+        }
+    }
+}
+
+private struct DraggingTaskOverlay: View {
+    let dragStateManager: DragStateManager
+    
+    var body: some View {
+        Group {
+            if let task = dragStateManager.task, dragStateManager.isDragging {
+                TaskCardContent(task: task)
+                    .position(dragStateManager.position)
+                    .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
+                    .allowsHitTesting(false)
             }
         }
     }

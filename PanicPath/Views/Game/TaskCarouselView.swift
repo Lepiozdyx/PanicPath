@@ -45,30 +45,28 @@ struct TaskCardView: View {
     let quadrantFrames: [Quadrant: CGRect]
     let onDrop: (GameTask, Quadrant) -> Void
     
-    @State private var isDragging = false
+    @State private var opacity: Double = 1.0
     
     var body: some View {
         TaskCardContent(task: task)
-            .opacity(isDragging ? 0.3 : 1.0)
+            .opacity(opacity)
             .gesture(
                 DragGesture(coordinateSpace: .global)
                     .onChanged { value in
-                        if !isDragging {
-                            isDragging = true
+                        if opacity == 1.0 {
+                            opacity = 0.3
                             dragStateManager.task = task
                             dragStateManager.isDragging = true
                         }
                         dragStateManager.position = value.location
                         
-                        var found: Quadrant?
-                        for (quadrant, frame) in quadrantFrames where frame.contains(value.location) {
-                            found = quadrant
-                            break
+                        let newTarget = quadrantFrames.first { $0.value.contains(value.location) }?.key
+                        if dragStateManager.targetQuadrant != newTarget {
+                            dragStateManager.targetQuadrant = newTarget
                         }
-                        dragStateManager.targetQuadrant = found
                     }
-                    .onEnded { value in
-                        isDragging = false
+                    .onEnded { _ in
+                        opacity = 1.0
                         
                         if let quadrant = dragStateManager.targetQuadrant {
                             onDrop(task, quadrant)

@@ -41,6 +41,8 @@ struct MatrixTileView: View {
     let isTargeted: Bool
     let onFrameChange: (CGRect) -> Void
     
+    @State private var scale: CGFloat = 1.0
+    
     var body: some View {
         VStack(spacing: 6) {
             Text(quadrant.title)
@@ -63,8 +65,7 @@ struct MatrixTileView: View {
                 .stroke(isTargeted ? AppColor.white500 : AppColor.gold500, lineWidth: isTargeted ? 4 : 2)
         )
         .elevation()
-        .scaleEffect(isTargeted ? 1.05 : 1.0)
-        .animation(.easeInOut(duration: 0.2), value: isTargeted)
+        .scaleEffect(scale)
         .background(
             GeometryReader { geo in
                 Color.clear
@@ -74,6 +75,11 @@ struct MatrixTileView: View {
                     }
             }
         )
+        .onChange(of: isTargeted) { _, newValue in
+            withAnimation(.easeInOut(duration: 0.2)) {
+                scale = newValue ? 1.05 : 1.0
+            }
+        }
         .accessibilityLabel("\(quadrant.title) quadrant: \(quadrant.subtitle)")
         .accessibilityHint("Drop a task here to place it")
     }
