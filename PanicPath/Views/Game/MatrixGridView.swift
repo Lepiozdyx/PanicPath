@@ -1,21 +1,20 @@
 import SwiftUI
 
 struct MatrixGridView: View {
-    @Bindable var gameViewModel: GameViewModel
     @Binding var quadrantFrames: [Quadrant: CGRect]
-    let dragPosition: CGPoint?
+    let targetQuadrant: Quadrant?
     
     var body: some View {
         VStack(spacing: 12) {
             HStack(spacing: 12) {
                 MatrixTileView(
                     quadrant: .doNow,
-                    isTargeted: isQuadrantTargeted(.doNow),
+                    isTargeted: targetQuadrant == .doNow,
                     onFrameChange: { quadrantFrames[.doNow] = $0 }
                 )
                 MatrixTileView(
                     quadrant: .plan,
-                    isTargeted: isQuadrantTargeted(.plan),
+                    isTargeted: targetQuadrant == .plan,
                     onFrameChange: { quadrantFrames[.plan] = $0 }
                 )
             }
@@ -23,23 +22,17 @@ struct MatrixGridView: View {
             HStack(spacing: 12) {
                 MatrixTileView(
                     quadrant: .delegate,
-                    isTargeted: isQuadrantTargeted(.delegate),
+                    isTargeted: targetQuadrant == .delegate,
                     onFrameChange: { quadrantFrames[.delegate] = $0 }
                 )
                 MatrixTileView(
                     quadrant: .delete,
-                    isTargeted: isQuadrantTargeted(.delete),
+                    isTargeted: targetQuadrant == .delete,
                     onFrameChange: { quadrantFrames[.delete] = $0 }
                 )
             }
         }
         .padding(.horizontal, 18)
-    }
-    
-    private func isQuadrantTargeted(_ quadrant: Quadrant) -> Bool {
-        guard let position = dragPosition,
-              let frame = quadrantFrames[quadrant] else { return false }
-        return frame.contains(position)
     }
 }
 
@@ -92,16 +85,8 @@ struct MatrixTileView: View {
         
         var body: some View {
             MatrixGridView(
-                gameViewModel: {
-                    let vm = GameViewModel()
-                    vm.gameState.tasks = [
-                        GameTask(title: "Complete project", duration: 120, correctQuadrant: .doNow),
-                        GameTask(title: "Plan strategy", duration: 90, correctQuadrant: .plan)
-                    ]
-                    return vm
-                }(),
                 quadrantFrames: $quadrantFrames,
-                dragPosition: nil
+                targetQuadrant: nil
             )
             .padding()
             .background(AppColor.backgroundBase)

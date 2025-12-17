@@ -1,19 +1,25 @@
 import SwiftUI
 
-struct DragState {
+@Observable
+final class DragStateManager {
     var task: GameTask?
     var position: CGPoint = .zero
     var isDragging: Bool = false
+    var targetQuadrant: Quadrant?
+    
+    func reset() {
+        task = nil
+        position = .zero
+        isDragging = false
+        targetQuadrant = nil
+    }
 }
 
 struct TaskCarouselView: View {
-    @Bindable var gameViewModel: GameViewModel
-    @Binding var dragState: DragState
+    let unplacedTasks: [GameTask]
+    let dragStateManager: DragStateManager
     let quadrantFrames: [Quadrant: CGRect]
-    
-    var unplacedTasks: [GameTask] {
-        gameViewModel.gameState.tasks.filter { $0.playerQuadrant == nil }
-    }
+    let onDrop: (GameTask, Quadrant) -> Void
     
     var body: some View {
         ScrollView(.horizontal, showsIndicators: false) {
@@ -21,11 +27,9 @@ struct TaskCarouselView: View {
                 ForEach(unplacedTasks) { task in
                     TaskCardView(
                         task: task,
-                        dragState: $dragState,
+                        dragStateManager: dragStateManager,
                         quadrantFrames: quadrantFrames,
-                        onDrop: { quadrant in
-                            gameViewModel.placeTask(task, in: quadrant)
-                        }
+                        onDrop: onDrop
                     )
                 }
             }
@@ -37,48 +41,40 @@ struct TaskCarouselView: View {
 
 struct TaskCardView: View {
     let task: GameTask
-    @Binding var dragState: DragState
+    let dragStateManager: DragStateManager
     let quadrantFrames: [Quadrant: CGRect]
-    let onDrop: (Quadrant) -> Void
+    let onDrop: (GameTask, Quadrant) -> Void
     
-    @State private var cardFrame: CGRect = .zero
-    
-    private var isDragging: Bool {
-        dragState.task?.id == task.id && dragState.isDragging
-    }
+    @State private var isDragging = false
     
     var body: some View {
         TaskCardContent(task: task)
             .opacity(isDragging ? 0.3 : 1.0)
-            .background(
-                GeometryReader { geo in
-                    Color.clear.onAppear {
-                        cardFrame = geo.frame(in: .global)
-                    }
-                }
-            )
             .gesture(
                 DragGesture(coordinateSpace: .global)
                     .onChanged { value in
-                        if !dragState.isDragging {
-                            dragState.task = task
-                            dragState.isDragging = true
+                        if !isDragging {
+                            isDragging = true
+                            dragStateManager.task = task
+                            dragStateManager.isDragging = true
                         }
-                        dragState.position = value.location
+                        dragStateManager.position = value.location
+                        
+                        var found: Quadrant?
+                        for (quadrant, frame) in quadrantFrames where frame.contains(value.location) {
+                            found = quadrant
+                            break
+                        }
+                        dragStateManager.targetQuadrant = found
                     }
                     .onEnded { value in
-                        let dropPoint = value.location
+                        isDragging = false
                         
-                        for (quadrant, frame) in quadrantFrames {
-                            if frame.contains(dropPoint) {
-                                onDrop(quadrant)
-                                break
-                            }
+                        if let quadrant = dragStateManager.targetQuadrant {
+                            onDrop(task, quadrant)
                         }
                         
-                        dragState.task = nil
-                        dragState.isDragging = false
-                        dragState.position = .zero
+                        dragStateManager.reset()
                     }
             )
             .accessibilityLabel("\(task.title), \(task.duration) minutes")
@@ -116,23 +112,20 @@ struct TaskCardContent: View {
 
 #Preview {
     struct PreviewWrapper: View {
-        @State private var dragState = DragState()
+        @State private var dragStateManager = DragStateManager()
         
         var body: some View {
             TaskCarouselView(
-                gameViewModel: {
-                    let vm = GameViewModel()
-                    vm.gameState.tasks = [
-                        GameTask(title: "Complete urgent report", duration: 120, correctQuadrant: .doNow),
-                        GameTask(title: "Read newsletter", duration: 15, correctQuadrant: .delete),
-                        GameTask(title: "Plan next sprint", duration: 60, correctQuadrant: .plan),
-                        GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate),
-                        GameTask(title: "Schedule meeting", duration: 10, correctQuadrant: .delegate)
-                    ]
-                    return vm
-                }(),
-                dragState: $dragState,
-                quadrantFrames: [:]
+                unplacedTasks: [
+                    GameTask(title: "Complete urgent report", duration: 120, correctQuadrant: .doNow),
+                    GameTask(title: "Read newsletter", duration: 15, correctQuadrant: .delete),
+                    GameTask(title: "Plan next sprint", duration: 60, correctQuadrant: .plan),
+                    GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate),
+                    GameTask(title: "Schedule meeting", duration: 10, correctQuadrant: .delegate)
+                ],
+                dragStateManager: dragStateManager,
+                quadrantFrames: [:],
+                onDrop: { _, _ in }
             )
             .background(AppColor.backgroundBase)
         }
