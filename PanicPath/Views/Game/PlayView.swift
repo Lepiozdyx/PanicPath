@@ -5,6 +5,8 @@ struct PlayView: View {
     @State private var dailyQuestViewModel = DailyQuestViewModel()
     @State private var showGameOver = false
     @State private var showAnalysis = false
+    @State private var dragState = DragState()
+    @State private var quadrantFrames: [Quadrant: CGRect] = [:]
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
@@ -33,12 +35,27 @@ struct PlayView: View {
                 .padding()
                 
                 
-                MatrixGridView(gameViewModel: gameViewModel)
+                MatrixGridView(
+                    gameViewModel: gameViewModel,
+                    quadrantFrames: $quadrantFrames,
+                    dragPosition: dragState.isDragging ? dragState.position : nil
+                )
                 
                 Spacer()
             }
             .safeAreaInset(edge: .bottom) {
-                TaskCarouselView(gameViewModel: gameViewModel)
+                TaskCarouselView(
+                    gameViewModel: gameViewModel,
+                    dragState: $dragState,
+                    quadrantFrames: quadrantFrames
+                )
+            }
+            
+            if let task = dragState.task, dragState.isDragging {
+                TaskCardContent(task: task)
+                    .position(dragState.position)
+                    .shadow(color: .black.opacity(0.3), radius: 10, x: 0, y: 5)
+                    .allowsHitTesting(false)
             }
             
             if showGameOver {

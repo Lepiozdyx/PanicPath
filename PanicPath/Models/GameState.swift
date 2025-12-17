@@ -10,7 +10,6 @@ struct GameState: Codable {
     var isGameOver: Bool
     var startTime: Date?
     var consecutiveCorrect: Int
-    var selectedTaskId: UUID?
     
     init() {
         self.timeBank = 500
@@ -22,7 +21,6 @@ struct GameState: Codable {
         self.isGameOver = false
         self.startTime = nil
         self.consecutiveCorrect = 0
-        self.selectedTaskId = nil
     }
     
     var accuracy: Double {

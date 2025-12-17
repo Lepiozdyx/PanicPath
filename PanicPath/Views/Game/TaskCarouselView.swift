@@ -1,7 +1,15 @@
 import SwiftUI
 
+struct DragState {
+    var task: GameTask?
+    var position: CGPoint = .zero
+    var isDragging: Bool = false
+}
+
 struct TaskCarouselView: View {
     @Bindable var gameViewModel: GameViewModel
+    @Binding var dragState: DragState
+    let quadrantFrames: [Quadrant: CGRect]
     
     var unplacedTasks: [GameTask] {
         gameViewModel.gameState.tasks.filter { $0.playerQuadrant == nil }
@@ -11,7 +19,14 @@ struct TaskCarouselView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: 16) {
                 ForEach(unplacedTasks) { task in
-                    TaskCardView(task: task, gameViewModel: gameViewModel)
+                    TaskCardView(
+                        task: task,
+                        dragState: $dragState,
+                        quadrantFrames: quadrantFrames,
+                        onDrop: { quadrant in
+                            gameViewModel.placeTask(task, in: quadrant)
+                        }
+                    )
                 }
             }
             .padding(.horizontal, 20)
@@ -22,11 +37,57 @@ struct TaskCarouselView: View {
 
 struct TaskCardView: View {
     let task: GameTask
-    @Bindable var gameViewModel: GameViewModel
+    @Binding var dragState: DragState
+    let quadrantFrames: [Quadrant: CGRect]
+    let onDrop: (Quadrant) -> Void
     
-    private var isSelected: Bool {
-        gameViewModel.gameState.selectedTaskId == task.id
+    @State private var cardFrame: CGRect = .zero
+    
+    private var isDragging: Bool {
+        dragState.task?.id == task.id && dragState.isDragging
     }
+    
+    var body: some View {
+        TaskCardContent(task: task)
+            .opacity(isDragging ? 0.3 : 1.0)
+            .background(
+                GeometryReader { geo in
+                    Color.clear.onAppear {
+                        cardFrame = geo.frame(in: .global)
+                    }
+                }
+            )
+            .gesture(
+                DragGesture(coordinateSpace: .global)
+                    .onChanged { value in
+                        if !dragState.isDragging {
+                            dragState.task = task
+                            dragState.isDragging = true
+                        }
+                        dragState.position = value.location
+                    }
+                    .onEnded { value in
+                        let dropPoint = value.location
+                        
+                        for (quadrant, frame) in quadrantFrames {
+                            if frame.contains(dropPoint) {
+                                onDrop(quadrant)
+                                break
+                            }
+                        }
+                        
+                        dragState.task = nil
+                        dragState.isDragging = false
+                        dragState.position = .zero
+                    }
+            )
+            .accessibilityLabel("\(task.title), \(task.duration) minutes")
+            .accessibilityHint("Drag to a quadrant to place")
+    }
+}
+
+struct TaskCardContent: View {
+    let task: GameTask
     
     var body: some View {
         VStack(spacing: 0) {
@@ -49,34 +110,32 @@ struct TaskCardView: View {
         .frame(width: 110, height: 120)
         .background(AppColor.white500)
         .cornerRadius(AppRadius.sm)
-        .overlay(
-            RoundedRectangle(cornerRadius: AppRadius.sm)
-                .stroke(isSelected ? AppColor.gold500 : Color.clear, lineWidth: 3)
-        )
         .elevation()
-        .scaleEffect(isSelected ? 1.1 : 1.0)
-        .animation(.easeInOut(duration: 0.2), value: isSelected)
-        .onTapGesture {
-            gameViewModel.selectTask(task)
-        }
-        .accessibilityLabel("\(task.title), \(task.duration) minutes")
-        .accessibilityHint("Tap to select, then tap a quadrant to place")
-        .accessibilityAddTraits(isSelected ? .isSelected : [])
     }
 }
 
 #Preview {
-    TaskCarouselView(gameViewModel: {
-        let vm = GameViewModel()
-        vm.gameState.tasks = [
-            GameTask(title: "Complete urgent report", duration: 120, correctQuadrant: .doNow),
-            GameTask(title: "Read newsletter", duration: 15, correctQuadrant: .delete),
-            GameTask(title: "Plan next sprint", duration: 60, correctQuadrant: .plan),
-            GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate),
-            GameTask(title: "Schedule meeting", duration: 10, correctQuadrant: .delegate)
-        ]
-        vm.gameState.selectedTaskId = vm.gameState.tasks.first?.id
-        return vm
-    }())
-    .background(AppColor.backgroundBase)
+    struct PreviewWrapper: View {
+        @State private var dragState = DragState()
+        
+        var body: some View {
+            TaskCarouselView(
+                gameViewModel: {
+                    let vm = GameViewModel()
+                    vm.gameState.tasks = [
+                        GameTask(title: "Complete urgent report", duration: 120, correctQuadrant: .doNow),
+                        GameTask(title: "Read newsletter", duration: 15, correctQuadrant: .delete),
+                        GameTask(title: "Plan next sprint", duration: 60, correctQuadrant: .plan),
+                        GameTask(title: "Reply to emails", duration: 30, correctQuadrant: .delegate),
+                        GameTask(title: "Schedule meeting", duration: 10, correctQuadrant: .delegate)
+                    ]
+                    return vm
+                }(),
+                dragState: $dragState,
+                quadrantFrames: [:]
+            )
+            .background(AppColor.backgroundBase)
+        }
+    }
+    return PreviewWrapper()
 }

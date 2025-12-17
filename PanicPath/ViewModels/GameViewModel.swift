@@ -51,21 +51,6 @@ final class GameViewModel {
         }
     }
     
-    func selectTask(_ task: GameTask) {
-        if gameState.selectedTaskId == task.id {
-            gameState.selectedTaskId = nil
-        } else {
-            gameState.selectedTaskId = task.id
-        }
-    }
-    
-    func placeSelectedTask(in quadrant: Quadrant) {
-        guard let taskId = gameState.selectedTaskId,
-              let task = gameState.tasks.first(where: { $0.id == taskId }) else { return }
-        placeTask(task, in: quadrant)
-        gameState.selectedTaskId = nil
-    }
-    
     private func startTimer() {
         gameTimerTask?.cancel()
         gameTimerTask = Task {
